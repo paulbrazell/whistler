@@ -22,7 +22,6 @@ export default function Home() {
       <header id="top">
         <img src="/Spotify Header.jpg" alt="" fetchPriority="high" />
         <nav aria-label="Main">
-          <span>Charlotte, NC</span>
           <a href="#music">Music</a>
           <a href="#shows">Shows</a>
           <a href="https://whistlerband.bandcamp.com/merch">Merch ↗</a>

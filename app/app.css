@@ -11,6 +11,7 @@
 header {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: grid;
   place-items: center;
   height: clamp(420px, 72svh, 960px);
@@ -39,21 +40,21 @@ header nav {
   position: absolute;
   inset: 25px 5% auto;
   gap: 32px;
+  justify-content: center;
   font-size: 15px;
 }
-header nav span { margin-right: auto; }
 header nav a { padding-block: 12px; }
 header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 h1 {
   font: normal clamp(72px, 16vw, 30svh)/.95 "Times New Roman", serif;
-  letter-spacing: -.077em;
-  padding-right: .077em;
+  letter-spacing: -.045em;
+  padding-right: .045em;
 }
 header p { margin-top: 18px; font: italic clamp(16px, 1.55vw, 25px) Georgia, serif; }
 #music, #about { padding: 6vw 5%; }
 #music h2, #about h2 {
   font: normal clamp(58px, 8vw, 145px)/1 Georgia, serif;
-  letter-spacing: -.055em;
+  letter-spacing: -.026em;
 }
 #shows {
   display: grid;
@@ -83,18 +84,18 @@ header p { margin-top: 18px; font: italic clamp(16px, 1.55vw, 25px) Georgia, ser
 article p { margin: 22px 0 10px; }
 article h3 {
   font: normal clamp(24px, 2.4vw, 48px)/1.1 Georgia, serif;
-  letter-spacing: -.055em;
+  letter-spacing: -.026em;
   margin-bottom: 18px;
 }
 .services { gap: 4px; margin: auto 0 0 -9px; }
 .services a { display: grid; place-items: center; width: 44px; height: 44px; }
 #about { background: #eeeee9; grid-template-columns: 1fr 1fr; align-items: center; gap: 5vw; }
-#about p { font-size: clamp(21px, 2.3vw, 40px); letter-spacing: -.04em; line-height: 1.22; margin: 30px 0; }
+#about p { font-size: clamp(21px, 2.3vw, 40px); letter-spacing: -.012em; line-height: 1.35; margin: 30px 0; }
 footer { padding: 34px 5%; justify-content: space-between; }
 @media (max-width: 760px) {
   header { height: max(365px, 61svh); }
   header nav { top: 12px; justify-content: space-between; gap: 0; font-size: 13px; }
-  header nav span, header nav a:last-child { display: none; }
+  header nav a:last-child { display: none; }
   h1 { font-size: 23vw; }
   #shows, .records, #about { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   #shows { padding-block: 20px; gap: 12px; }
@@ -104,7 +105,22 @@ footer { padding: 34px 5%; justify-content: space-between; }
   footer { flex-direction: column; gap: 12px; }
   footer .services { margin: 0; }
 }
+#about img { filter: grayscale(1) contrast(1.05); }
+#shows .bit-venue { font: normal clamp(21px, 2vw, 32px)/1.2 Georgia, serif; }
+#shows .bit-date, #shows .bit-mobile-date { letter-spacing: .03em; }
+@keyframes zoom { to { transform: scale(1.035); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: no-preference) {
+  header > img { animation: zoom 14s ease-out forwards; }
+  header > div { animation: fade 600ms ease-out; }
+  @supports (animation-timeline: view()) {
+    .records article:not(:focus-within) {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
   html { scroll-behavior: smooth; }
   .records img, .services a { transition: transform .25s; }
   .records a:hover img { transform: rotate(-1.5deg) scale(1.015); }
