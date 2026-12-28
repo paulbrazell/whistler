@@ -1,56 +1,28 @@
-import { IconButton, Stack } from "@mui/material";
-import { Email } from "@mui/icons-material";
-import {
-  SiBandcamp,
-  SiSpotify,
-  SiApplemusic,
-  SiInstagram,
-} from "react-icons/si";
+import { SiApplemusic, SiBandcamp, SiInstagram, SiSpotify } from "react-icons/si";
 
-export const SocialIcons = () => (
-  <Stack direction="row" spacing={1}>
-    <IconButton
-      href="https://www.instagram.com/whistler.band/"
-      target="_blank"
-      rel="noopener noreferrer"
-      color="inherit"
-      size="small"
-    >
-      <SiInstagram />
-    </IconButton>
-    <IconButton
-      href="https://whistlerband.bandcamp.com"
-      target="_blank"
-      rel="noopener noreferrer"
-      color="inherit"
-      size="small"
-    >
-      <SiBandcamp />
-    </IconButton>
-    <IconButton
-      href="https://open.spotify.com/artist/6EQ9te2ITSVOT6Tle0ZqYY?si=tzXP7ROeTOytf5PwwOyoTw"
-      target="_blank"
-      rel="noopener noreferrer"
-      color="inherit"
-      size="small"
-    >
-      <SiSpotify />
-    </IconButton>
-    <IconButton
-      href="https://music.apple.com/us/artist/whistler/1516938797"
-      target="_blank"
-      rel="noopener noreferrer"
-      color="inherit"
-      size="small"
-    >
-      <SiApplemusic />
-    </IconButton>
-    <IconButton
-      href="mailto:whistler.royson@gmail.com"
-      color="inherit"
-      size="small"
-    >
-      <Email />
-    </IconButton>
-  </Stack>
-);
+const platforms = {
+  Instagram: SiInstagram,
+  Spotify: SiSpotify,
+  "Apple Music": SiApplemusic,
+  Bandcamp: SiBandcamp,
+};
+
+export type ServiceLinks = Record<Exclude<keyof typeof platforms, "Instagram">, string>
+  & { Instagram?: string };
+
+export function SocialIcons({ name, links }: { name: string; links: ServiceLinks }) {
+  return (
+    <div className="services">
+      {(Object.keys(platforms) as Array<keyof typeof platforms>).map((service) => {
+        const Icon = platforms[service];
+        const href = links[service];
+        return href && (
+          <a key={service} href={href} aria-label={name + " on " + service}
+             title={service} target="_blank" rel="noopener noreferrer">
+            <Icon aria-hidden="true" size={25} />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
