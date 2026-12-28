@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Shows } from "~/components/shows";
 import { SocialIcons } from "~/components/social-icons";
 import { releases } from "~/releases";
@@ -14,6 +15,39 @@ export function meta() {
     { property: "og:description", content: bio },
     { property: "og:image", content: "https://whistler.band/Spotify%20Header.jpg" },
   ];
+}
+
+function MailingList() {
+  useEffect(() => {
+    // Queue the public account ID before the MailerLite universal script loads.
+    const host = window as Window & { ml?: typeof queue };
+    function queue(...args: string[]) {
+      queue.q.push(args);
+    }
+    queue.q = [] as string[][];
+    if (host.ml) return;
+    host.ml = queue;
+    host.ml("account", "2891698");
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://assets.mailerlite.com/js/universal.js";
+    document.head.appendChild(script);
+  }, []);
+
+  return (
+    <section id="join" aria-labelledby="join-heading">
+      <div>
+        <h2 id="join-heading">Stay in touch</h2>
+        <p>New music, upcoming shows, and the occasional note from Whistler.</p>
+      </div>
+      <div className="signup">
+        <div className="ml-embedded" data-form="g0Oz7q" />
+        <a className="text-link" href="https://preview.mailerlite.io/forms/2891698/208136800693126691/share">
+          Open signup form ↗
+        </a>
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
@@ -58,6 +92,7 @@ export default function Home() {
             <a className="text-link" href={booking}>Booking &amp; press ↗</a>
           </div>
         </section>
+        <MailingList />
       </main>
       <footer>
         <SocialIcons name="Whistler" links={{
