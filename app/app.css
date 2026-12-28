@@ -105,7 +105,6 @@ footer { padding: 34px 5%; justify-content: space-between; }
   footer { flex-direction: column; gap: 12px; }
   footer .services { margin: 0; }
 }
-#about img { filter: grayscale(1) contrast(1.05); }
 #shows .bit-venue { font: normal clamp(21px, 2vw, 32px)/1.2 Georgia, serif; }
 #shows .bit-date, #shows .bit-mobile-date { letter-spacing: .03em; }
 @keyframes zoom { to { transform: scale(1.035); } }
