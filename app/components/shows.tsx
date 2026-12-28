@@ -1,8 +1,27 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 const widget = "https://widgetv3.bandsintown.com/main.min.js";
 
 export function Shows() {
+  const dates = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // This event supplies its billing as the venue. Leave all other shows
+    // and any future correction from Bandsintown untouched.
+    const root = dates.current;
+    if (!root) return;
+    const restoreVenue = () => {
+      const venue = root.querySelector('a[href*="/e/109280304?"] .bit-venue');
+      if (venue?.textContent?.trim() === "Benton w/ Wilde Green, Whistler, Sales Dept. & Turbo Casket") {
+        venue.textContent = "The Milestone Club";
+      }
+    };
+    const observer = new MutationObserver(restoreVenue);
+    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    restoreVenue();
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     // The widget scans the document on load. Inject after hydration only.
     if (document.querySelector('script[src="' + widget + '"]')) return;
@@ -15,7 +34,7 @@ export function Shows() {
   return (
     <section id="shows" aria-labelledby="dates">
       <h2 id="dates">Shows</h2>
-      <div className="dates">
+      <div className="dates" ref={dates}>
         <a
           className="bit-widget-initializer"
           data-artist-name="id_490343"
