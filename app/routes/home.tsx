@@ -58,9 +58,7 @@ export default function Home() {
         <nav aria-label="Main">
           <a href="#music">Music</a>
           <a href="#shows">Shows</a>
-          <a href="https://whistlerband.bandcamp.com/merch">Merch ↗</a>
           <a href="#about">About</a>
-          <a href={booking}>Booking ↗</a>
         </nav>
         <div>
           <h1>Whistler</h1>
